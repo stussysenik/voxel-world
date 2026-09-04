@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voxel Slice Editor</title>
+  <style>
+    :root { color-scheme: dark; }
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: #0e0e10;
+      color: #d8d8d8;
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    }
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+    h1 { font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #888; margin: 0; }
+    canvas {
+      background: #16161a;
+      image-rendering: pixelated;
+      border: 1px solid #2a2a2e;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.5);
+      cursor: crosshair;
+    }
+    .hint { font-size: 12px; color: #666; }
+    .hint kbd {
+      background: #232327;
+      border: 1px solid #333;
+      border-radius: 3px;
+      padding: 1px 6px;
+      color: #bbb;
+      font-size: 11px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Voxel Slice Editor</h1>
+  <canvas id="viewport" width="512" height="512"></canvas>
+  <p class="hint">
+    <kbd>W</kbd>/<kbd>S</kbd> layer up/down &nbsp;·&nbsp;
+    <kbd>1</kbd> stone &nbsp; <kbd>2</kbd> water &nbsp;·&nbsp;
+    click to paint
+  </p>
+
+  <script type="module">
+    import { init } from "./dist/voxel/app.mjs";
+    init();
+  </script>
+</body>
+</html>

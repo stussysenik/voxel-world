@@ -1,0 +1,15 @@
+{
+  "name": "voxel-world",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "2D slice-by-slice voxel world editor — squint + raw canvas",
+  "scripts": {
+    "build": "squint compile --paths src --output-dir dist --elide-imports src/voxel/app.cljs",
+    "watch": "squint watch --paths src --output-dir dist --elide-imports src/voxel/app.cljs",
+    "dev": "npm run build && serve . -l 5173"
+  },
+  "devDependencies": {
+    "squint-cljs": "^0.14.208",
+    "serve": "^14.0.0"
+  }
+}
